@@ -1,0 +1,51 @@
+@startuml horalis-c3
+!include <C4/C4_Component>
+
+title Horalis — C3: Componentes do container da Aplicação (estado atual)
+
+Person(equipe, "Equipe da clínica", "Usa o painel web.")
+System_Ext(appPaciente, "App do paciente", "Consome a API /api/v1.")
+ContainerDb(postgres, "PostgreSQL", "PostgreSQL 16 (RDS)", "Schema único com tenant_id.")
+ContainerDb(redis, "Redis", "Redis 7 (ElastiCache)", "Fila, sessão e cache.")
+ContainerDb(s3, "Anexos (S3)", "Object storage", "Arquivos dos agendamentos.")
+System_Ext(whatsapp, "WhatsApp Cloud API", "Canal principal.")
+System_Ext(twilio, "Twilio", "SMS de fallback.")
+
+Container_Boundary(app, "Aplicação Horalis (Laravel)") {
+    Component(painel, "Controllers do painel", "Laravel Controllers (Blade)", "Agenda, Agendamento, Paciente, Profissional, Anexo, ListaEspera, Login.")
+    Component(apiV1, "Controllers da API v1", "Laravel Controllers (JSON)", "Namespace Api V1: Auth (token), Horario, Agendamento.")
+    Component(mwTenant, "IdentificarTenant", "Middleware", "Define a clínica da requisição no TenantContext (usuário logado ou dono do token).")
+    Component(tenancy, "Multi-tenancy", "Trait + Global Scope", "BelongsToTenant, TenantScope e TenantContext: filtram e preenchem tenant_id.")
+    Component(models, "Models de domínio", "Eloquent", "Agendamento, Paciente, Profissional, Servico, Disponibilidade, Bloqueio, Anexo, ListaEspera, Tenant, User.")
+    Component(cripto, "Criptografia de campo", "Casts encrypted + HashCpf", "Cifra CPF e notas clínicas; gera cpf_hash (HMAC) para busca.")
+    Component(anexos, "Armazenamento de anexos", "ArmazenamentoAnexos", "Upload e URL pré-assinada dos anexos no S3.")
+    Component(enfileirar, "EnfileirarLembretes", "Artisan Command", "Seleciona agendamentos das próximas 24h e despacha um job por lembrete.")
+    Component(jobLembrete, "EnviarLembreteAgendamento", "Queued Job", "Monta a mensagem e envia pelo canal resolvido.")
+    Component(canais, "Canais de lembrete", "CanalLembrete / FabricaDeCanais / CanalComFallback", "Resolve e encadeia os canais: WhatsApp e, no fallback, SMS.")
+    Component(eventos, "Eventos e listeners", "Events/Listeners", "Mudança de status do agendamento e aviso à lista de espera.")
+}
+
+Rel(equipe, painel, "Usa", "HTTPS")
+Rel(appPaciente, apiV1, "Chama", "HTTPS/JSON")
+
+Rel(painel, mwTenant, "Passa por")
+Rel(apiV1, mwTenant, "Passa por")
+Rel(mwTenant, tenancy, "Define o tenant atual")
+
+Rel(painel, models, "Lê/grava via")
+Rel(apiV1, models, "Lê/grava via")
+Rel(models, tenancy, "Aplica escopo global de tenant")
+Rel(models, cripto, "Cifra/decifra campos sensíveis")
+Rel(models, postgres, "Persiste", "SQL/TCP (PDO)")
+Rel(painel, anexos, "Envia/baixa anexo")
+Rel(anexos, s3, "Armazena e gera URL", "HTTPS (API S3)")
+
+Rel(enfileirar, models, "Consulta agendamentos a lembrar")
+Rel(enfileirar, redis, "Enfileira jobs", "RESP/TCP")
+Rel(jobLembrete, canais, "Envia a mensagem pelo canal")
+Rel(canais, whatsapp, "Envia", "HTTPS")
+Rel(canais, twilio, "Envia SMS (fallback)", "HTTPS")
+Rel(models, eventos, "Dispara eventos de status")
+
+SHOW_LEGEND()
+@enduml

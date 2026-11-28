@@ -1,0 +1,41 @@
+@startuml horalis-c2
+!include <C4/C4_Container>
+
+title Horalis — C2: Diagrama de Containers (estado atual)
+
+Person(equipe, "Equipe da clínica", "Recepção, profissional e administrador.")
+System_Ext(appPaciente, "App do paciente", "Aplicativo móvel que consome a API.")
+System_Ext(whatsapp, "WhatsApp Cloud API", "Canal principal de lembretes (Meta).")
+System_Ext(twilio, "Twilio", "SMS de fallback.")
+System_Ext(sentry, "Sentry", "Monitoramento de erros.")
+
+System_Boundary(horalis, "Horalis") {
+    Container(nginx, "nginx", "nginx", "Servidor web / proxy reverso atrás do load balancer.")
+    Container(app, "Aplicação Horalis", "PHP 8.2 / Laravel 10 (PHP-FPM)", "Painel web (Blade) e API REST /api/v1. Roda em múltiplas instâncias.")
+    Container(worker, "Worker de filas", "Laravel queue:work (PHP)", "Processa os jobs de lembrete da fila 'notificacoes'.")
+    Container(scheduler, "Scheduler", "Laravel schedule:work (PHP)", "A cada 10 min dispara 'lembretes:enfileirar'.")
+    ContainerDb(postgres, "PostgreSQL", "PostgreSQL 16 (RDS)", "Schema único multi-tenant com tenant_id. Campos sensíveis cifrados.")
+    ContainerDb(redis, "Redis", "Redis 7 (ElastiCache)", "Fila de jobs, sessão do painel e cache.")
+    ContainerDb(s3, "Armazenamento de anexos", "S3 (object storage)", "Anexos dos agendamentos; download por URL pré-assinada.")
+}
+
+Rel(equipe, nginx, "Usa o painel", "HTTPS")
+Rel(appPaciente, nginx, "Chama a API do paciente", "HTTPS/JSON (REST /api/v1)")
+Rel(nginx, app, "Encaminha requisições", "FastCGI (PHP-FPM)")
+
+Rel(app, postgres, "Lê e grava dados", "SQL/TCP (PDO)")
+Rel(app, redis, "Sessão e cache; enfileira jobs", "RESP/TCP")
+Rel(app, s3, "Lê/grava anexos e gera URL pré-assinada", "HTTPS (API S3)")
+Rel(app, sentry, "Reporta erros", "HTTPS")
+
+Rel(scheduler, postgres, "Seleciona agendamentos a lembrar", "SQL/TCP (PDO)")
+Rel(scheduler, redis, "Enfileira jobs de lembrete", "RESP/TCP")
+
+Rel(worker, redis, "Consome a fila 'notificacoes'", "RESP/TCP")
+Rel(worker, postgres, "Lê o agendamento e grava lembrete_enviado_em", "SQL/TCP (PDO)")
+Rel(worker, whatsapp, "Envia lembrete", "HTTPS")
+Rel(worker, twilio, "Envia SMS (fallback)", "HTTPS")
+Rel(worker, sentry, "Reporta erros", "HTTPS")
+
+SHOW_LEGEND()
+@enduml
