@@ -2,6 +2,7 @@
 status: Accepted
 date: 2020-03-10
 deciders: Rafael Lima (CTO), Helena Duarte (CEO/CS), Marcos Teixeira
+amended_by: ADR-014
 ---
 
 # ADR-005: Adoção do SMS como canal de lembrete (provedor Twilio)
@@ -34,6 +35,7 @@ Adotar o **SMS** como canal de lembrete, usando o **Twilio** como provedor exter
 ## Relações
 
 - **Relates to** [ADR-006: Abstração dos canais de lembrete via interface `CanalLembrete`](ADR-006-interface-canal-de-lembrete.md) — o SMS foi a primeira implementação concreta da interface decidida no mesmo dia.
+- **Amended by** [ADR-014: WhatsApp como canal principal com fallback para SMS](ADR-014-whatsapp-canal-principal-fallback-sms.md) — em 2023 o SMS deixa de ser o canal principal e passa a atuar como **fallback** do WhatsApp. A decisão de usar o SMS (via Twilio) não é revogada; por isso esta ADR permanece **Accepted**.
 
 ## Evidências
 

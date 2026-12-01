@@ -3,6 +3,7 @@ status: Accepted
 date: 2023-09-12
 deciders: Rafael Lima (CTO), Juliana Prado, Helena Duarte (CS)
 supersedes: ADR-003
+amends: ADR-005
 depends_on: ADR-006
 ---
 
@@ -37,6 +38,7 @@ Tornar o **WhatsApp (Cloud API da Meta)** o **canal principal** de lembretes, co
 ## Relações
 
 - **Supersedes** [ADR-003: Lembrete de consulta por e-mail](ADR-003-lembrete-por-email-sincrono.md).
+- **Amends** [ADR-005: Adoção do SMS como canal de lembrete (Twilio)](ADR-005-sms-como-canal-de-lembrete.md) — não revoga o SMS: rebaixa-o de canal principal para **fallback** do WhatsApp. A decisão da ADR-005 continua vigente (o SMS segue em uso), por isso a ADR-005 permanece **Accepted**.
 - **Depends on** [ADR-006: Abstração dos canais de lembrete via interface `CanalLembrete`](ADR-006-interface-canal-de-lembrete.md).
 
 ## Evidências

@@ -44,6 +44,7 @@ flowchart TD
 
     ADR013 -->|supersedes| ADR002
     ADR014 -->|supersedes| ADR003
+    ADR014 -->|amends| ADR005
     ADR013 -->|depends on| ADR012
     ADR014 -->|depends on| ADR006
     ADR010 -->|depends on| ADR009

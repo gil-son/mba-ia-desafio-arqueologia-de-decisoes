@@ -62,7 +62,7 @@ Regras NÃO negociáveis:
 - Metadados no topo: status em INGLÊS (Proposed/Accepted/Rejected/Deprecated/Superseded)
   e date: AAAA-MM-DD, igual à data de um commit OU rastro citado na ADR.
 - Seção Evidências com >= 1 hash de commit e >= 1 caminho de arquivo que EXISTAM no fork.
-- Relações com o termo exato (supersedes/superseded by/depends on/relates to) + link.
+- Relações com o termo exato (supersedes/superseded by/amends/amended by/depends on/relates to) + link.
 - Onde a fonte não responde o porquê/alternativas, escreva "Needs Input: <o que falta>".
 Entrada: <contexto, commits, rastros e divergências do prompt anterior>
 ```
