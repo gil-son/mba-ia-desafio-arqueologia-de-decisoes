@@ -4,7 +4,7 @@
 
 ## 1. Objetivo técnico
 
-O Horalis é um SaaS de agendamento para clínicas. Oferece um **painel web** para a recepção e os profissionais (marcação, agenda, pacientes, anexos, lista de espera) e uma **API REST** para o app do paciente (ver horários, marcar, listar e cancelar/reagendar agendamentos). Além disso, envia **lembretes de consulta** aos pacientes por canais externos (WhatsApp/SMS). É multi-tenant: uma única aplicação atende centenas de clínicas, com os dados de cada clínica isolados logicamente por `tenant_id`.
+O Horalis é um SaaS de agendamento para clínicas. Oferece um **painel web** para a recepção e os profissionais (marcação, agenda, pacientes, anexos, lista de espera) e uma **API REST** para o app do paciente (ver horários, marcar, listar e cancelar agendamentos). Além disso, envia **lembretes de consulta** aos pacientes por canais externos (WhatsApp/SMS). É multi-tenant: uma única aplicação atende centenas de clínicas, com os dados de cada clínica isolados logicamente por `tenant_id`.
 
 ## 2. Arquitetura geral
 
@@ -52,7 +52,7 @@ Campos sensíveis são cifrados em nível de aplicação ([ADR-012](adrs/ADR-012
 
 ## 6. Interfaces públicas
 
-- **Painel web** (Blade), rotas em `routes/web.php`: `/login`, `/agenda`, `/agendamentos`, `/pacientes`, `/profissionais`, `/lista-espera`, `/anexos/{id}`, `/health`.
+- **Painel web** (Blade), rotas em `routes/web.php`: `/login`, `/agenda`, `/agendamentos/novo` (criação e `PATCH .../{id}/status`), `/pacientes`, `/profissionais`, `/lista-espera`, `/anexos/{id}`, `/health`.
 - **API REST `/api/v1`** (`routes/api.php`), para o app do paciente: `POST /auth/token`, `GET /horarios`, `GET|POST /agendamentos`, `DELETE /agendamentos/{id}`. Versionada na URL, com contrato estável ([ADR-007](adrs/ADR-007-api-rest-versionada-na-url.md)).
 - **Integrações de saída:** WhatsApp Cloud API (Meta) e SMS (Twilio) para lembretes; S3 para anexos; Sentry para erros.
 
