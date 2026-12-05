@@ -40,7 +40,7 @@ Monólito **PHP 8.2 / Laravel 10** ([ADR-001](adrs/ADR-001-monolito-laravel-blad
 
 **Painel (web):** navegador → load balancer → nginx → app (PHP-FPM). Middleware `auth` (sessão no Redis) autentica o usuário; `IdentificarTenant` define a clínica da requisição em `TenantContext` a partir de `users.tenant_id`. Os models com `BelongsToTenant` aplicam automaticamente o filtro por `tenant_id` (escopo global) ([ADR-013](adrs/ADR-013-schema-unico-tenant-id-escopo-global.md)). A resposta é uma view Blade.
 
-**API (app do paciente):** `POST /api/v1/auth/token` autentica por CPF/senha e devolve um token Sanctum ([ADR-008](adrs/ADR-008-autenticacao-api-com-sanctum.md)). As demais rotas passam por `auth:sanctum` + `tenant`; o tenant é identificado pelo dono do token. Respostas em JSON (API Resources).
+**API (app do paciente):** `POST /api/v1/auth/token` autentica por e-mail/senha e devolve um token Sanctum ([ADR-008](adrs/ADR-008-autenticacao-api-com-sanctum.md)). As demais rotas passam por `auth:sanctum` + `tenant`; o tenant é identificado pelo dono do token. Respostas em JSON (API Resources).
 
 **Lembretes (assíncrono):** o scheduler dispara `lembretes:enfileirar`, que seleciona agendamentos nas próximas 24h sem lembrete e enfileira um job `EnviarLembreteAgendamento` por lembrete na fila `notificacoes`. O worker processa o job, que resolve o canal (`FabricaDeCanais`): tenta WhatsApp (se o paciente tem `aceita_whatsapp`) e cai para SMS em caso de recusa/falha ([ADR-014](adrs/ADR-014-whatsapp-canal-principal-fallback-sms.md)), e grava `lembrete_enviado_em`.
 

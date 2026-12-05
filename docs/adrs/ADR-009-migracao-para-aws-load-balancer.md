@@ -19,7 +19,7 @@ Até 2021 a produção rodava numa única VPS (nginx, PHP-FPM, PostgreSQL e cron
 
 ## Decisão
 
-Migrar a infraestrutura de produção para a **AWS**: banco no **RDS** (PostgreSQL gerenciado), cache/fila/sessão no **ElastiCache** (Redis gerenciado), e a **aplicação e o worker em múltiplas instâncias atrás de um load balancer**. O scheduler passa a rodar em container próprio. A VPS e o `scripts/deploy.sh` são aposentados.
+Migrar a infraestrutura de produção para a **AWS**: banco no **RDS** (PostgreSQL gerenciado), cache/fila no **ElastiCache** (Redis gerenciado; a sessão só migra para o Redis depois, em [ADR-011](ADR-011-sessao-no-redis.md)), e a **aplicação e o worker em múltiplas instâncias atrás de um load balancer**. O scheduler passa a rodar em container próprio. A VPS e o `scripts/deploy.sh` são aposentados.
 
 ## Consequências
 
