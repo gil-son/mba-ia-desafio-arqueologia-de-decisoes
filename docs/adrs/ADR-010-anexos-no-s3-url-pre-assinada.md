@@ -15,8 +15,7 @@ Até então os anexos ficavam no disco local e o download passava pelo Laravel c
 
 ## Opções consideradas
 
-- **Manter o disco local.** Não funciona com múltiplas instâncias (arquivo só existe na instância que recebeu o upload).
-- **Armazenamento de objetos (S3)** compartilhado entre as instâncias, com download por URL pré-assinada e temporária.
+`Needs Input`: as fontes não registram outras formas de armazenamento compartilhado avaliadas. O **disco local** não era uma alternativa em disputa, e sim o problema a resolver (o arquivo só existia na instância que recebeu o upload — causa dos 404 intermitentes com múltiplas instâncias). A partir daí, o Slack #arquitetura de 2021-08-10 mostra Rafael indo direto para o **S3** ("anexos vão pro S3. download por URL pré-assinada..."), sem comparar com nenhuma outra opção de armazenamento compartilhado (p. ex. um volume de rede como EFS/NFS ou outro provedor de object storage). Não há registro de quais alternativas foram descartadas nem por quê.
 
 ## Decisão
 

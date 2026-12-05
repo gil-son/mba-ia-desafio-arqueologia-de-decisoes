@@ -71,5 +71,5 @@ A regra dos 3 Es: para merecer uma ADR, a decisão precisa ser **estrutural** (a
 
 ## Observações
 
-- **Needs Input** aparece em ADRs onde as fontes não respondem o porquê ou as alternativas — p. ex. [ADR-009](ADR-009-migracao-para-aws-load-balancer.md) (a discussão que escolheu a AWS não foi preservada) e [ADR-005](ADR-005-sms-como-canal-de-lembrete.md) (comparação entre provedores de SMS).
+- **Needs Input** aparece em ADRs onde as fontes não respondem o porquê ou as alternativas — p. ex. [ADR-009](ADR-009-migracao-para-aws-load-balancer.md) (a discussão que escolheu a AWS não foi preservada), [ADR-005](ADR-005-sms-como-canal-de-lembrete.md) (comparação entre provedores de SMS) e [ADR-010](ADR-010-anexos-no-s3-url-pre-assinada.md) (as fontes não mostram outras opções de armazenamento compartilhado avaliadas além do S3).
 - **Divergência de fontes** registrada em [ADR-013](ADR-013-schema-unico-tenant-id-escopo-global.md): a ata de 2022-05-20 atribui a unificação ao problema de deploy; uma mensagem posterior no Slack a atribui à economia de RDS. Adotou-se a ata (registro contemporâneo da decisão).
